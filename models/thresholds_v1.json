@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "created": "2026-12-08T21:19:47",
+  "scenario": "A_application_time",
+  "known_limitations": [
+    "Platt calibrators were fitted on all of Validation 2014 and the thresholds were selected on the same calibrated scores, so threshold selection is not independent of calibration.",
+    "Cell 78 selected thresholds on float32 calibrated scores; the canonical pipeline computes Platt in float64. On Validation 2014 this changes one boundary row for XGB A (TP 12,642 vs 12,641).",
+    "No cost matrix or risk appetite was applied; risk presentation is defined separately."
+  ],
+  "thresholds": {
+    "xgb_a": {
+      "model_id": "xgb_a",
+      "display_name": "XGBoost, Scenario A + Platt",
+      "threshold": 0.1573256254196167,
+      "rule": "flag = pd_calibrated >= threshold",
+      "score": "Platt-calibrated PD: calibrator applied once to logit(clip(p_raw, 1e-9, 1-1e-9)); no prior correction",
+      "selection_method": "max-F1 on Platt-calibrated Validation 2014 scores (all 162,570 rows); precision[:-1], recall[:-1] of precision_recall_curve; ties -> higher threshold",
+      "label": "validation-derived operating threshold, not a bank-approved business threshold",
+      "provenance": "notebooks/01_eda.ipynb Cell 78 (FROZEN_THR), frozen before the one-time Test 2015 evaluation (Cell 80); reported in reports/final_test_2015.md",
+      "base_model_file": "xgb_application_v1.json",
+      "base_model_sha256": "ba3d198f872d7f42c34c49114d853ae90fac58a004bfc01d09b4b63683e89743",
+      "base_model_meta_file": "xgb_application_v1_meta.joblib",
+      "base_model_meta_sha256": "54de475999e0e1a4f5330ca8c31e055866fb09668b7c07b91c36b9c8b5c4e133",
+      "calibrator_file": "calibrator_platt_xgb_application_v1.joblib",
+      "calibrator_sha256": "1866e0b7ddaef24b2fa3de53ba3d5b3e724af89b6d5907f2759244dfe72e11f5",
+      "test_2015_used": false
+    },
+    "lr_a": {
+      "model_id": "lr_a",
+      "display_name": "Logistic Regression, Scenario A + Platt",
+      "threshold": 0.15448559820652008,
+      "rule": "flag = pd_calibrated >= threshold",
+      "score": "Platt-calibrated PD: calibrator applied once to logit(clip(p_raw, 1e-9, 1-1e-9)); no prior correction",
+      "selection_method": "max-F1 on Platt-calibrated Validation 2014 scores (all 162,570 rows); precision[:-1], recall[:-1] of precision_recall_curve; ties -> higher threshold",
+      "label": "validation-derived operating threshold, not a bank-approved business threshold",
+      "provenance": "notebooks/01_eda.ipynb Cell 78 (FROZEN_THR), frozen before the one-time Test 2015 evaluation (Cell 80); reported in reports/final_test_2015.md",
+      "base_model_file": "lr_application_v1.joblib",
+      "base_model_sha256": "77abd303ea2d64c9d85bb97b6aa3a8b3e4b6934ae16fd30d66312a933c2cdbac",
+      "base_model_meta_file": null,
+      "base_model_meta_sha256": null,
+      "calibrator_file": "calibrator_platt_lr_application_v1.joblib",
+      "calibrator_sha256": "089e35075d1f10ad6516d4fb41db43e25510ca3b0cca8112bd3454d67ec43e15",
+      "test_2015_used": false
+    }
+  }
+}

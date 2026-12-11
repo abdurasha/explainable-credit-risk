@@ -1,0 +1,150 @@
+column_name,kind,coverage,univariate_auc,direction,missing_indicator_auc,leakage_classification,feature_availability
+last_fico_range_high,numeric,1.0,0.938,lower->default,,Leakage,post_issuance
+last_fico_range_low,numeric,1.0,0.938,lower->default,,Leakage,post_issuance
+settlement_amount,numeric,0.0247,0.9334,higher->default,0.5612,Leakage,post_issuance
+total_rec_prncp,numeric,1.0,0.875,lower->default,,Leakage,post_issuance
+recoveries,numeric,1.0,0.8436,higher->default,,Leakage,post_issuance
+collection_recovery_fee,numeric,1.0,0.829,higher->default,,Leakage,post_issuance
+last_pymnt_amnt,numeric,1.0,0.8189,lower->default,,Leakage,post_issuance
+settlement_term,numeric,0.0247,0.8034,higher->default,0.5612,Leakage,post_issuance
+total_pymnt,numeric,1.0,0.7593,lower->default,,Leakage,post_issuance
+total_pymnt_inv,numeric,1.0,0.7585,lower->default,,Leakage,post_issuance
+last_credit_pull_d,categorical_rate,0.9999,0.7101,higher->default,0.5,Leakage,post_issuance
+sub_grade,categorical_rate,1.0,0.689,higher->default,,Potentially unsafe,issuance
+int_rate,numeric,1.0,0.6836,higher->default,,Potentially unsafe,issuance
+grade,categorical_rate,1.0,0.6797,higher->default,,Potentially unsafe,issuance
+settlement_percentage,numeric,0.0247,0.6619,higher->default,0.5612,Leakage,post_issuance
+sec_app_fico_range_low,numeric,0.014,0.6608,lower->default,0.5023,Safe,application
+sec_app_fico_range_high,numeric,0.014,0.6608,lower->default,0.5023,Safe,application
+hardship_dpd,numeric,0.0041,0.6377,higher->default,0.5066,Leakage,post_issuance
+hardship_payoff_balance_amount,numeric,0.0041,0.6233,higher->default,0.5066,Leakage,post_issuance
+hardship_amount,numeric,0.0041,0.6183,higher->default,0.5066,Leakage,post_issuance
+orig_projected_additional_accrued_interest,numeric,0.0027,0.6163,higher->default,0.5031,Leakage,post_issuance
+sec_app_mort_acc,numeric,0.014,0.613,lower->default,0.5023,Safe,application
+last_pymnt_d,categorical_rate,0.9979,0.599,higher->default,0.5051,Leakage,post_issuance
+sec_app_mths_since_last_major_derog,numeric,0.0051,0.5939,lower->default,0.5016,Safe,application
+fico_range_low,numeric,1.0,0.5937,lower->default,,Safe,application
+fico_range_high,numeric,1.0,0.5937,lower->default,,Safe,application
+term,categorical_rate,1.0,0.592,higher->default,,Safe,application
+sec_app_revol_util,numeric,0.0137,0.5919,higher->default,0.5021,Safe,application
+dti_joint,numeric,0.0193,0.5886,higher->default,0.5029,Safe,application
+sec_app_inq_last_6mths,numeric,0.014,0.5865,higher->default,0.5023,Safe,application
+dti,numeric,0.9997,0.5766,higher->default,0.5,Safe,application
+annual_inc_joint,numeric,0.0193,0.5747,lower->default,0.5029,Safe,application
+acc_open_past_24mths,numeric,0.9621,0.5704,higher->default,0.5069,Safe,application
+bc_open_to_buy,numeric,0.9517,0.5649,lower->default,0.5062,Safe,application
+debt_settlement_flag_date,categorical_rate,0.0247,0.5612,higher->default,0.5612,Leakage,post_issuance
+settlement_status,categorical_rate,0.0247,0.5612,higher->default,0.5612,Leakage,post_issuance
+debt_settlement_flag,categorical_rate,1.0,0.5612,higher->default,,Leakage,post_issuance
+settlement_date,categorical_rate,0.0247,0.5612,higher->default,0.5612,Leakage,post_issuance
+all_util,numeric,0.3982,0.561,higher->default,0.5288,Safe,application
+verification_status,categorical_rate,1.0,0.5595,higher->default,,Potentially unsafe,issuance
+num_tl_op_past_12m,numeric,0.9476,0.5589,higher->default,0.5077,Safe,application
+open_rv_24m,numeric,0.3982,0.5581,higher->default,0.5288,Safe,application
+tot_hi_cred_lim,numeric,0.9476,0.5572,lower->default,0.5077,Safe,application
+issue_d,categorical_rate,1.0,0.557,higher->default,,Potentially unsafe,issuance
+mort_acc,numeric,0.9621,0.557,lower->default,0.5069,Safe,application
+avg_cur_bal,numeric,0.9476,0.557,lower->default,0.5077,Safe,application
+total_rec_late_fee,numeric,1.0,0.5546,higher->default,,Leakage,post_issuance
+total_bc_limit,numeric,0.9621,0.5546,lower->default,0.5069,Safe,application
+funded_amnt,numeric,1.0,0.5504,higher->default,,Potentially unsafe,issuance
+loan_amnt,numeric,1.0,0.5503,higher->default,,Safe,application
+funded_amnt_inv,numeric,1.0,0.5503,higher->default,,Potentially unsafe,issuance
+num_actv_rev_tl,numeric,0.9476,0.5496,higher->default,0.5077,Safe,application
+percent_bc_gt_75,numeric,0.9515,0.5486,higher->default,0.5062,Safe,application
+num_rev_tl_bal_gt_0,numeric,0.9476,0.5484,higher->default,0.5077,Safe,application
+mo_sin_rcnt_tl,numeric,0.9476,0.5481,lower->default,0.5077,Safe,application
+bc_util,numeric,0.9512,0.5479,higher->default,0.5061,Safe,application
+annual_inc,numeric,1.0,0.5468,lower->default,,Safe,application
+tot_cur_bal,numeric,0.9476,0.5461,lower->default,0.5077,Safe,application
+mths_since_recent_inq,numeric,0.8683,0.5441,lower->default,0.521,Safe,application
+total_rev_hi_lim,numeric,0.9476,0.5441,lower->default,0.5077,Safe,application
+revol_util,numeric,0.9993,0.544,higher->default,0.5001,Safe,application
+home_ownership,categorical_rate,1.0,0.544,higher->default,,Safe,application
+mths_since_recent_bc,numeric,0.9525,0.5438,lower->default,0.5063,Safe,application
+mo_sin_rcnt_rev_tl_op,numeric,0.9476,0.5436,lower->default,0.5077,Safe,application
+installment,numeric,1.0,0.5432,higher->default,,Potentially unsafe,issuance
+inq_last_6mths,numeric,1.0,0.5429,higher->default,0.5,Safe,application
+open_rv_12m,numeric,0.3982,0.5428,higher->default,0.5288,Safe,application
+hardship_last_payment_amount,numeric,0.0041,0.5427,higher->default,0.5066,Leakage,post_issuance
+inq_last_12m,numeric,0.3982,0.5422,higher->default,0.5288,Safe,application
+mo_sin_old_rev_tl_op,numeric,0.9476,0.5415,lower->default,0.5077,Safe,application
+total_rec_int,numeric,1.0,0.5407,higher->default,,Leakage,post_issuance
+id,numeric,1.0,0.5383,higher->default,,Potentially unsafe,identifier
+open_acc_6m,numeric,0.3982,0.5373,higher->default,0.5288,Safe,application
+addr_state,categorical_rate,1.0,0.5348,higher->default,,Safe,application
+il_util,numeric,0.3447,0.5345,higher->default,0.5275,Safe,application
+purpose,categorical_rate,1.0,0.5325,higher->default,,Safe,application
+sec_app_num_rev_accts,numeric,0.014,0.5322,lower->default,0.5023,Safe,application
+mths_since_rcnt_il,numeric,0.3874,0.5318,lower->default,0.5265,Safe,application
+sec_app_collections_12_mths_ex_med,numeric,0.014,0.5309,higher->default,0.5023,Safe,application
+max_bal_bc,numeric,0.3982,0.5297,lower->default,0.5288,Safe,application
+num_actv_bc_tl,numeric,0.9476,0.5267,higher->default,0.5077,Safe,application
+num_op_rev_tl,numeric,0.9476,0.5243,higher->default,0.5077,Safe,application
+open_il_12m,numeric,0.3982,0.5238,higher->default,0.5288,Safe,application
+mo_sin_old_il_acct,numeric,0.9186,0.5236,lower->default,0.5065,Safe,application
+open_il_24m,numeric,0.3982,0.5232,higher->default,0.5288,Safe,application
+emp_length,categorical_rate,0.9417,0.5226,higher->default,0.5124,Safe,application
+inq_fi,numeric,0.3982,0.5216,higher->default,0.5288,Safe,application
+open_acc,numeric,1.0,0.5198,higher->default,0.5,Safe,application
+num_sats,numeric,0.9562,0.5191,higher->default,0.5076,Safe,application
+sec_app_open_act_il,numeric,0.014,0.5183,higher->default,0.5023,Safe,application
+sec_app_chargeoff_within_12_mths,numeric,0.014,0.515,higher->default,0.5023,Safe,application
+pub_rec,numeric,1.0,0.5142,higher->default,0.5,Safe,application
+mths_since_recent_bc_dlq,numeric,0.2368,0.5139,lower->default,0.5087,Safe,application
+mths_since_recent_revol_delinq,numeric,0.3346,0.5137,lower->default,0.5089,Safe,application
+num_bc_tl,numeric,0.9476,0.5135,lower->default,0.5077,Safe,application
+pct_tl_nvr_dlq,numeric,0.9475,0.5118,lower->default,0.5077,Safe,application
+mths_since_last_delinq,numeric,0.4965,0.5112,lower->default,0.5119,Safe,application
+revol_bal_joint,numeric,0.014,0.5105,higher->default,0.5023,Safe,application
+total_acc,numeric,1.0,0.5101,lower->default,0.5,Safe,application
+delinq_2yrs,numeric,1.0,0.51,higher->default,0.5,Safe,application
+pub_rec_bankruptcies,numeric,0.999,0.5099,higher->default,0.5,Safe,application
+num_accts_ever_120_pd,numeric,0.9476,0.5097,higher->default,0.5077,Safe,application
+tot_coll_amt,numeric,0.9476,0.5094,higher->default,0.5077,Safe,application
+num_bc_sats,numeric,0.9562,0.509,higher->default,0.5076,Safe,application
+open_act_il,numeric,0.3982,0.5085,higher->default,0.5288,Safe,application
+total_cu_tl,numeric,0.3982,0.508,lower->default,0.5288,Safe,application
+hardship_type,categorical_rate,0.0041,0.5066,higher->default,0.5066,Leakage,post_issuance
+hardship_reason,categorical_rate,0.0041,0.5066,higher->default,0.5066,Leakage,post_issuance
+hardship_start_date,categorical_rate,0.0041,0.5066,higher->default,0.5066,Leakage,post_issuance
+revol_bal,numeric,1.0,0.5066,lower->default,,Safe,application
+payment_plan_start_date,categorical_rate,0.0041,0.5066,higher->default,0.5066,Leakage,post_issuance
+hardship_loan_status,categorical_rate,0.0041,0.5066,higher->default,0.5066,Leakage,post_issuance
+hardship_end_date,categorical_rate,0.0041,0.5066,higher->default,0.5066,Leakage,post_issuance
+hardship_status,categorical_rate,0.0041,0.5066,higher->default,0.5066,Leakage,post_issuance
+initial_list_status,categorical_rate,1.0,0.5051,higher->default,,Potentially unsafe,issuance
+mths_since_last_major_derog,numeric,0.2627,0.505,lower->default,0.516,Safe,application
+total_bal_ex_mort,numeric,0.9621,0.505,higher->default,0.5069,Safe,application
+total_il_high_credit_limit,numeric,0.9476,0.5048,higher->default,0.5077,Safe,application
+num_rev_accts,numeric,0.9476,0.5037,lower->default,0.5077,Safe,application
+num_tl_90g_dpd_24m,numeric,0.9476,0.5037,higher->default,0.5077,Safe,application
+sec_app_open_acc,numeric,0.014,0.5031,lower->default,0.5023,Safe,application
+verification_status_joint,categorical_rate,0.0191,0.503,higher->default,0.503,Potentially unsafe,issuance
+tax_liens,numeric,0.9999,0.5029,higher->default,0.5,Safe,application
+application_type,categorical_rate,1.0,0.5029,higher->default,,Safe,application
+collections_12_mths_ex_med,numeric,0.9999,0.5029,higher->default,0.5,Safe,application
+total_bal_il,numeric,0.3982,0.5026,higher->default,0.5288,Safe,application
+mths_since_last_record,numeric,0.1709,0.5016,lower->default,0.514,Safe,application
+next_pymnt_d,categorical_rate,0.0022,0.5015,higher->default,0.5003,Leakage,post_issuance
+chargeoff_within_12_mths,numeric,0.9999,0.5005,higher->default,0.5,Safe,application
+disbursement_method,categorical_rate,1.0,0.5004,higher->default,,Potentially unsafe,issuance
+acc_now_delinq,numeric,1.0,0.5003,higher->default,0.5,Safe,application
+num_tl_30dpd,numeric,0.9476,0.5002,higher->default,0.5077,Safe,application
+out_prncp_inv,numeric,1.0,0.5001,higher->default,,Leakage,post_issuance
+delinq_amnt,numeric,1.0,0.5001,higher->default,0.5,Safe,application
+out_prncp,numeric,1.0,0.5001,higher->default,,Leakage,post_issuance
+pymnt_plan,categorical_rate,1.0,0.5,higher->default,,Leakage,post_issuance
+policy_code,numeric,1.0,0.5,higher->default,,Potentially unsafe,issuance
+num_il_tl,numeric,0.9476,0.5,lower->default,0.5077,Safe,application
+num_tl_120dpd_2m,numeric,0.9104,0.5,higher->default,0.5022,Safe,application
+hardship_flag,categorical_rate,1.0,0.5,higher->default,,Leakage,post_issuance
+deferral_term,numeric,0.0041,0.5,higher->default,0.5066,Leakage,post_issuance
+hardship_length,numeric,0.0041,0.5,higher->default,0.5066,Leakage,post_issuance
+emp_title,high_card_text,0.9364,,lower->default,0.5125,Safe,application
+url,high_card_text,1.0,,lower->default,,Potentially unsafe,identifier
+desc,high_card_text,0.0944,,lower->default,0.5133,Potentially unsafe,application
+title,high_card_text,0.9877,,lower->default,0.5035,Safe,application
+zip_code,high_card_text,1.0,,lower->default,,Safe,application
+earliest_cr_line,high_card_text,1.0,,lower->default,0.5,Safe,application
+sec_app_earliest_cr_line,high_card_text,0.014,,lower->default,0.5023,Safe,application

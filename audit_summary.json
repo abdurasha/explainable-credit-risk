@@ -1,0 +1,829 @@
+{
+  "audit_date": "2026-12-05",
+  "dataset": {
+    "file": "data\\raw\\accepted_2007_to_2018Q4.csv",
+    "file_size_bytes": 1675133810,
+    "file_size_gb": 1.56,
+    "total_rows": 2260701,
+    "non_loan_rows": 33,
+    "loan_rows": 2260668,
+    "total_columns": 151,
+    "duplicate_rows_full": 0,
+    "duplicate_rows_excluding_ids": 32,
+    "duplicate_ids": 0,
+    "scan_seconds": 203,
+    "memory_all_as_string_gb": 3.8,
+    "non_loan_rows_example": [
+      [
+        "Total amount funded in policy code 1: 6417608175",
+        NaN,
+        NaN
+      ],
+      [
+        "Total amount funded in policy code 2: 1944088810",
+        NaN,
+        NaN
+      ],
+      [
+        "Total amount funded in policy code 1: 1741781700",
+        NaN,
+        NaN
+      ],
+      [
+        "Total amount funded in policy code 2: 564202131",
+        NaN,
+        NaN
+      ],
+      [
+        "Total amount funded in policy code 1: 1791201400",
+        NaN,
+        NaN
+      ]
+    ],
+    "snapshot_date_inferred": "2019-03/2019-04 (max last_pymnt_d 2019-03, max last_credit_pull_d 2019-04)"
+  },
+  "memory": {
+    "numeric_columns": 113,
+    "object_columns": 38,
+    "numeric_float64_gb": 1.9,
+    "numeric_float32_gb": 0.95,
+    "typed_full_load_estimate_gb": 3.1,
+    "all_string_load_gb": 3.8
+  },
+  "loan_status_distribution": [
+    {
+      "status": "Fully Paid",
+      "count": 1076751,
+      "percentage": 47.6291
+    },
+    {
+      "status": "Current",
+      "count": 878317,
+      "percentage": 38.8515
+    },
+    {
+      "status": "Charged Off",
+      "count": 268559,
+      "percentage": 11.8795
+    },
+    {
+      "status": "Late (31-120 days)",
+      "count": 21467,
+      "percentage": 0.9496
+    },
+    {
+      "status": "In Grace Period",
+      "count": 8436,
+      "percentage": 0.3732
+    },
+    {
+      "status": "Late (16-30 days)",
+      "count": 4349,
+      "percentage": 0.1924
+    },
+    {
+      "status": "Does not meet the credit policy. Status:Fully Paid",
+      "count": 1988,
+      "percentage": 0.0879
+    },
+    {
+      "status": "Does not meet the credit policy. Status:Charged Off",
+      "count": 761,
+      "percentage": 0.0337
+    },
+    {
+      "status": "Default",
+      "count": 40,
+      "percentage": 0.0018
+    },
+    {
+      "status": "<NA>",
+      "count": 33,
+      "percentage": 0.0015
+    }
+  ],
+  "target_recommendation": {
+    "positive_class_1": [
+      "Charged Off",
+      "Default"
+    ],
+    "negative_class_0": [
+      "Fully Paid"
+    ],
+    "excluded_unresolved": [
+      "Current",
+      "In Grace Period",
+      "Late (16-30 days)",
+      "Late (31-120 days)"
+    ],
+    "excluded_by_default_sensitivity_only": [
+      "Does not meet the credit policy. Status:Fully Paid",
+      "Does not meet the credit policy. Status:Charged Off"
+    ],
+    "excluded_non_loan_rows": 33,
+    "cohort_filter": "Only matured cohorts: 36-month loans issued <= 2015-12 (and 60-month <= 2013-12 if 60m kept)"
+  },
+  "class_imbalance": [
+    {
+      "definition": "A_primary: pos={Charged Off, Default}, neg={Fully Paid}",
+      "positives": 268599,
+      "negatives": 1076751,
+      "total": 1345350,
+      "default_pct": 19.96,
+      "non_default_pct": 80.04,
+      "imbalance_ratio_neg_to_pos": 4.01
+    },
+    {
+      "definition": "B_with_policy_loans: A + DNMCP variants",
+      "positives": 269360,
+      "negatives": 1078739,
+      "total": 1348099,
+      "default_pct": 19.98,
+      "non_default_pct": 80.02,
+      "imbalance_ratio_neg_to_pos": 4.0
+    },
+    {
+      "definition": "C_sensitivity_late_as_default: B + Late(31-120) positive",
+      "positives": 290827,
+      "negatives": 1078739,
+      "total": 1369566,
+      "default_pct": 21.23,
+      "non_default_pct": 78.77,
+      "imbalance_ratio_neg_to_pos": 3.71
+    },
+    {
+      "definition": "D_matured_cohorts: B restricted to 36m<=2015-12 & 60m<=2013-12",
+      "positives": 100546,
+      "negatives": 575756,
+      "total": 676302,
+      "default_pct": 14.87,
+      "non_default_pct": 85.13,
+      "imbalance_ratio_neg_to_pos": 5.73,
+      "still_open_excluded": 157
+    }
+  ],
+  "class_imbalance_recommendation": "Moderate imbalance (~1:4 to 1:6). Investigate class weighting (scale_pos_weight / class_weight) first; resampling not required. Evaluate with ROC-AUC, PR-AUC, Brier score and calibration, not accuracy.",
+  "leakage": {
+    "leakage_columns": [
+      "loan_status",
+      "pymnt_plan",
+      "out_prncp",
+      "out_prncp_inv",
+      "total_pymnt",
+      "total_pymnt_inv",
+      "total_rec_prncp",
+      "total_rec_int",
+      "total_rec_late_fee",
+      "recoveries",
+      "collection_recovery_fee",
+      "last_pymnt_d",
+      "last_pymnt_amnt",
+      "next_pymnt_d",
+      "last_credit_pull_d",
+      "last_fico_range_high",
+      "last_fico_range_low",
+      "hardship_flag",
+      "hardship_type",
+      "hardship_reason",
+      "hardship_status",
+      "deferral_term",
+      "hardship_amount",
+      "hardship_start_date",
+      "hardship_end_date",
+      "payment_plan_start_date",
+      "hardship_length",
+      "hardship_dpd",
+      "hardship_loan_status",
+      "orig_projected_additional_accrued_interest",
+      "hardship_payoff_balance_amount",
+      "hardship_last_payment_amount",
+      "debt_settlement_flag",
+      "debt_settlement_flag_date",
+      "settlement_status",
+      "settlement_date",
+      "settlement_amount",
+      "settlement_percentage",
+      "settlement_term"
+    ],
+    "potentially_unsafe_columns": [
+      "id",
+      "member_id",
+      "funded_amnt",
+      "funded_amnt_inv",
+      "int_rate",
+      "installment",
+      "grade",
+      "sub_grade",
+      "verification_status",
+      "issue_d",
+      "url",
+      "desc",
+      "initial_list_status",
+      "policy_code",
+      "verification_status_joint",
+      "disbursement_method"
+    ],
+    "safe_columns_count": 96,
+    "evidence": {
+      "recoveries_gt0": {
+        "n": 18603,
+        "default_rate_pct": 100.0
+      },
+      "recoveries_eq0": {
+        "n": 115716,
+        "default_rate_pct": 7.32
+      },
+      "debt_settlement_flag_Y": {
+        "n": 3317,
+        "default_rate_pct": 99.97
+      },
+      "hardship_flag_Y": {
+        "n": 0,
+        "default_rate_pct": null
+      },
+      "total_pymnt_lt_funded": {
+        "n": 25217,
+        "default_rate_pct": 100.0
+      },
+      "total_pymnt_ge_funded": {
+        "n": 109102,
+        "default_rate_pct": 1.7
+      },
+      "median_fico_drop_defaults": 130.0,
+      "median_fico_drop_paid": -5.0
+    },
+    "bureau_timing_test": {
+      "n": 127282,
+      "pct_within_2m_of_issue": 89.98,
+      "pct_within_2m_of_last_pull": 1.09,
+      "median_diff_vs_issue": 0.0,
+      "median_diff_vs_last_pull": -35.0,
+      "median_months_issue_to_last_pull": 35.0
+    },
+    "top_univariate_auc": [
+      {
+        "column_name": "last_fico_range_high",
+        "univariate_auc": 0.938,
+        "leakage_classification": "Leakage"
+      },
+      {
+        "column_name": "last_fico_range_low",
+        "univariate_auc": 0.938,
+        "leakage_classification": "Leakage"
+      },
+      {
+        "column_name": "settlement_amount",
+        "univariate_auc": 0.9334,
+        "leakage_classification": "Leakage"
+      },
+      {
+        "column_name": "total_rec_prncp",
+        "univariate_auc": 0.875,
+        "leakage_classification": "Leakage"
+      },
+      {
+        "column_name": "recoveries",
+        "univariate_auc": 0.8436,
+        "leakage_classification": "Leakage"
+      },
+      {
+        "column_name": "collection_recovery_fee",
+        "univariate_auc": 0.829,
+        "leakage_classification": "Leakage"
+      },
+      {
+        "column_name": "last_pymnt_amnt",
+        "univariate_auc": 0.8189,
+        "leakage_classification": "Leakage"
+      },
+      {
+        "column_name": "settlement_term",
+        "univariate_auc": 0.8034,
+        "leakage_classification": "Leakage"
+      },
+      {
+        "column_name": "total_pymnt",
+        "univariate_auc": 0.7593,
+        "leakage_classification": "Leakage"
+      },
+      {
+        "column_name": "total_pymnt_inv",
+        "univariate_auc": 0.7585,
+        "leakage_classification": "Leakage"
+      },
+      {
+        "column_name": "last_credit_pull_d",
+        "univariate_auc": 0.7101,
+        "leakage_classification": "Leakage"
+      },
+      {
+        "column_name": "sub_grade",
+        "univariate_auc": 0.689,
+        "leakage_classification": "Potentially unsafe"
+      },
+      {
+        "column_name": "int_rate",
+        "univariate_auc": 0.6836,
+        "leakage_classification": "Potentially unsafe"
+      },
+      {
+        "column_name": "grade",
+        "univariate_auc": 0.6797,
+        "leakage_classification": "Potentially unsafe"
+      },
+      {
+        "column_name": "settlement_percentage",
+        "univariate_auc": 0.6619,
+        "leakage_classification": "Leakage"
+      }
+    ]
+  },
+  "feature_availability": {
+    "application": [
+      "loan_amnt",
+      "term",
+      "emp_title",
+      "emp_length",
+      "home_ownership",
+      "annual_inc",
+      "desc",
+      "purpose",
+      "title",
+      "zip_code",
+      "addr_state",
+      "dti",
+      "delinq_2yrs",
+      "earliest_cr_line",
+      "fico_range_low",
+      "fico_range_high",
+      "inq_last_6mths",
+      "mths_since_last_delinq",
+      "mths_since_last_record",
+      "open_acc",
+      "pub_rec",
+      "revol_bal",
+      "revol_util",
+      "total_acc",
+      "collections_12_mths_ex_med",
+      "mths_since_last_major_derog",
+      "application_type",
+      "annual_inc_joint",
+      "dti_joint",
+      "acc_now_delinq",
+      "tot_coll_amt",
+      "tot_cur_bal",
+      "open_acc_6m",
+      "open_act_il",
+      "open_il_12m",
+      "open_il_24m",
+      "mths_since_rcnt_il",
+      "total_bal_il",
+      "il_util",
+      "open_rv_12m",
+      "open_rv_24m",
+      "max_bal_bc",
+      "all_util",
+      "total_rev_hi_lim",
+      "inq_fi",
+      "total_cu_tl",
+      "inq_last_12m",
+      "acc_open_past_24mths",
+      "avg_cur_bal",
+      "bc_open_to_buy",
+      "bc_util",
+      "chargeoff_within_12_mths",
+      "delinq_amnt",
+      "mo_sin_old_il_acct",
+      "mo_sin_old_rev_tl_op",
+      "mo_sin_rcnt_rev_tl_op",
+      "mo_sin_rcnt_tl",
+      "mort_acc",
+      "mths_since_recent_bc",
+      "mths_since_recent_bc_dlq",
+      "mths_since_recent_inq",
+      "mths_since_recent_revol_delinq",
+      "num_accts_ever_120_pd",
+      "num_actv_bc_tl",
+      "num_actv_rev_tl",
+      "num_bc_sats",
+      "num_bc_tl",
+      "num_il_tl",
+      "num_op_rev_tl",
+      "num_rev_accts",
+      "num_rev_tl_bal_gt_0",
+      "num_sats",
+      "num_tl_120dpd_2m",
+      "num_tl_30dpd",
+      "num_tl_90g_dpd_24m",
+      "num_tl_op_past_12m",
+      "pct_tl_nvr_dlq",
+      "percent_bc_gt_75",
+      "pub_rec_bankruptcies",
+      "tax_liens",
+      "tot_hi_cred_lim",
+      "total_bal_ex_mort",
+      "total_bc_limit",
+      "total_il_high_credit_limit",
+      "revol_bal_joint",
+      "sec_app_fico_range_low",
+      "sec_app_fico_range_high",
+      "sec_app_earliest_cr_line",
+      "sec_app_inq_last_6mths",
+      "sec_app_mort_acc",
+      "sec_app_open_acc",
+      "sec_app_revol_util",
+      "sec_app_open_act_il",
+      "sec_app_num_rev_accts",
+      "sec_app_chargeoff_within_12_mths",
+      "sec_app_collections_12_mths_ex_med",
+      "sec_app_mths_since_last_major_derog"
+    ],
+    "issuance": [
+      "funded_amnt",
+      "funded_amnt_inv",
+      "int_rate",
+      "installment",
+      "grade",
+      "sub_grade",
+      "verification_status",
+      "issue_d",
+      "initial_list_status",
+      "policy_code",
+      "verification_status_joint",
+      "disbursement_method"
+    ],
+    "post_issuance": [
+      "loan_status",
+      "pymnt_plan",
+      "out_prncp",
+      "out_prncp_inv",
+      "total_pymnt",
+      "total_pymnt_inv",
+      "total_rec_prncp",
+      "total_rec_int",
+      "total_rec_late_fee",
+      "recoveries",
+      "collection_recovery_fee",
+      "last_pymnt_d",
+      "last_pymnt_amnt",
+      "next_pymnt_d",
+      "last_credit_pull_d",
+      "last_fico_range_high",
+      "last_fico_range_low",
+      "hardship_flag",
+      "hardship_type",
+      "hardship_reason",
+      "hardship_status",
+      "deferral_term",
+      "hardship_amount",
+      "hardship_start_date",
+      "hardship_end_date",
+      "payment_plan_start_date",
+      "hardship_length",
+      "hardship_dpd",
+      "hardship_loan_status",
+      "orig_projected_additional_accrued_interest",
+      "hardship_payoff_balance_amount",
+      "hardship_last_payment_amount",
+      "debt_settlement_flag",
+      "debt_settlement_flag_date",
+      "settlement_status",
+      "settlement_date",
+      "settlement_amount",
+      "settlement_percentage",
+      "settlement_term"
+    ],
+    "identifier": [
+      "id",
+      "member_id",
+      "url"
+    ]
+  },
+  "recommended_feature_set": {
+    "tier1_application_available_2007_plus": [
+      "loan_amnt",
+      "term",
+      "purpose",
+      "emp_length",
+      "home_ownership",
+      "annual_inc",
+      "addr_state",
+      "dti",
+      "delinq_2yrs",
+      "earliest_cr_line",
+      "fico_range_low",
+      "fico_range_high",
+      "inq_last_6mths",
+      "mths_since_last_delinq",
+      "mths_since_last_record",
+      "open_acc",
+      "pub_rec",
+      "revol_bal",
+      "revol_util",
+      "total_acc",
+      "collections_12_mths_ex_med",
+      "acc_now_delinq",
+      "chargeoff_within_12_mths",
+      "delinq_amnt",
+      "pub_rec_bankruptcies",
+      "tax_liens"
+    ],
+    "tier2_application_bureau_available_mid_2012_plus": [
+      "tot_coll_amt",
+      "tot_cur_bal",
+      "total_rev_hi_lim",
+      "acc_open_past_24mths",
+      "avg_cur_bal",
+      "bc_open_to_buy",
+      "bc_util",
+      "mo_sin_old_il_acct",
+      "mo_sin_old_rev_tl_op",
+      "mo_sin_rcnt_rev_tl_op",
+      "mo_sin_rcnt_tl",
+      "mort_acc",
+      "mths_since_recent_bc",
+      "mths_since_recent_bc_dlq",
+      "mths_since_recent_inq",
+      "mths_since_recent_revol_delinq",
+      "mths_since_last_major_derog",
+      "num_accts_ever_120_pd",
+      "num_actv_bc_tl",
+      "num_actv_rev_tl",
+      "num_bc_sats",
+      "num_bc_tl",
+      "num_il_tl",
+      "num_op_rev_tl",
+      "num_rev_accts",
+      "num_rev_tl_bal_gt_0",
+      "num_sats",
+      "num_tl_120dpd_2m",
+      "num_tl_30dpd",
+      "num_tl_90g_dpd_24m",
+      "num_tl_op_past_12m",
+      "pct_tl_nvr_dlq",
+      "percent_bc_gt_75",
+      "tot_hi_cred_lim",
+      "total_bal_ex_mort",
+      "total_bc_limit",
+      "total_il_high_credit_limit"
+    ],
+    "issuance_only_variant_not_for_application_model": [
+      "int_rate",
+      "grade",
+      "sub_grade",
+      "installment",
+      "verification_status"
+    ],
+    "excluded_safe_but_unusable": [
+      "emp_title",
+      "title",
+      "desc",
+      "zip_code",
+      "annual_inc_joint",
+      "dti_joint",
+      "revol_bal_joint",
+      "sec_app_*",
+      "open_acc_6m group (2016+ only)"
+    ]
+  },
+  "missing_values": {
+    "by_leakage": {
+      "Safe": 96,
+      "Leakage": 39,
+      "Potentially unsafe": 16
+    },
+    "by_availability": {
+      "application": 97,
+      "post_issuance": 39,
+      "issuance": 12,
+      "identifier": 3
+    },
+    "missing_gt_90": [
+      "member_id",
+      "desc",
+      "annual_inc_joint",
+      "dti_joint",
+      "verification_status_joint",
+      "revol_bal_joint",
+      "sec_app_fico_range_low",
+      "sec_app_fico_range_high",
+      "sec_app_earliest_cr_line",
+      "sec_app_inq_last_6mths",
+      "sec_app_mort_acc",
+      "sec_app_open_acc",
+      "sec_app_revol_util",
+      "sec_app_open_act_il",
+      "sec_app_num_rev_accts",
+      "sec_app_chargeoff_within_12_mths",
+      "sec_app_collections_12_mths_ex_med",
+      "sec_app_mths_since_last_major_derog",
+      "hardship_type",
+      "hardship_reason",
+      "hardship_status",
+      "deferral_term",
+      "hardship_amount",
+      "hardship_start_date",
+      "hardship_end_date",
+      "payment_plan_start_date",
+      "hardship_length",
+      "hardship_dpd",
+      "hardship_loan_status",
+      "orig_projected_additional_accrued_interest",
+      "hardship_payoff_balance_amount",
+      "hardship_last_payment_amount",
+      "debt_settlement_flag_date",
+      "settlement_status",
+      "settlement_date",
+      "settlement_amount",
+      "settlement_percentage",
+      "settlement_term"
+    ],
+    "missing_50_90": [
+      "mths_since_last_delinq",
+      "mths_since_last_record",
+      "next_pymnt_d",
+      "mths_since_last_major_derog",
+      "mths_since_recent_bc_dlq",
+      "mths_since_recent_revol_delinq"
+    ],
+    "missing_0": 38
+  },
+  "temporal": {
+    "date_min": {
+      "issue_d": "2007-06-01",
+      "earliest_cr_line": "1933-03-01",
+      "last_pymnt_d": "2007-12-01",
+      "next_pymnt_d": "2008-01-01",
+      "last_credit_pull_d": "2007-05-01",
+      "hardship_start_date": "2017-01-01",
+      "hardship_end_date": "2017-03-01",
+      "payment_plan_start_date": "2017-02-01",
+      "debt_settlement_flag_date": "2010-02-01",
+      "settlement_date": "2009-03-01",
+      "sec_app_earliest_cr_line": "1934-03-01"
+    },
+    "date_max": {
+      "issue_d": "2018-12-01",
+      "earliest_cr_line": "2015-11-01",
+      "last_pymnt_d": "2019-03-01",
+      "next_pymnt_d": "2019-05-01",
+      "last_credit_pull_d": "2019-04-01",
+      "hardship_start_date": "2019-03-01",
+      "hardship_end_date": "2019-06-01",
+      "payment_plan_start_date": "2019-04-01",
+      "debt_settlement_flag_date": "2019-03-01",
+      "settlement_date": "2019-03-01",
+      "sec_app_earliest_cr_line": "2018-06-01"
+    },
+    "loans_per_year": {
+      "2007": 603,
+      "2008": 2393,
+      "2009": 5281,
+      "2010": 12537,
+      "2011": 21721,
+      "2012": 53367,
+      "2013": 134814,
+      "2014": 235629,
+      "2015": 421095,
+      "2016": 434407,
+      "2017": 443579,
+      "2018": 495242
+    },
+    "by_issue_year": [
+      {
+        "year": 2007,
+        "neg": 445,
+        "open": 0,
+        "pos": 158,
+        "total": 603,
+        "open_pct": 0.0,
+        "default_rate_resolved_pct": 26.2
+      },
+      {
+        "year": 2008,
+        "neg": 1897,
+        "open": 0,
+        "pos": 496,
+        "total": 2393,
+        "open_pct": 0.0,
+        "default_rate_resolved_pct": 20.73
+      },
+      {
+        "year": 2009,
+        "neg": 4558,
+        "open": 0,
+        "pos": 723,
+        "total": 5281,
+        "open_pct": 0.0,
+        "default_rate_resolved_pct": 13.69
+      },
+      {
+        "year": 2010,
+        "neg": 10780,
+        "open": 0,
+        "pos": 1757,
+        "total": 12537,
+        "open_pct": 0.0,
+        "default_rate_resolved_pct": 14.01
+      },
+      {
+        "year": 2011,
+        "neg": 18424,
+        "open": 0,
+        "pos": 3297,
+        "total": 21721,
+        "open_pct": 0.0,
+        "default_rate_resolved_pct": 15.18
+      },
+      {
+        "year": 2012,
+        "neg": 44723,
+        "open": 0,
+        "pos": 8644,
+        "total": 53367,
+        "open_pct": 0.0,
+        "default_rate_resolved_pct": 16.2
+      },
+      {
+        "year": 2013,
+        "neg": 113780,
+        "open": 10,
+        "pos": 21024,
+        "total": 134814,
+        "open_pct": 0.01,
+        "default_rate_resolved_pct": 15.6
+      },
+      {
+        "year": 2014,
+        "neg": 181941,
+        "open": 12526,
+        "pos": 41162,
+        "total": 235629,
+        "open_pct": 5.32,
+        "default_rate_resolved_pct": 18.45
+      },
+      {
+        "year": 2015,
+        "neg": 299742,
+        "open": 45549,
+        "pos": 75804,
+        "total": 421095,
+        "open_pct": 10.82,
+        "default_rate_resolved_pct": 20.19
+      },
+      {
+        "year": 2016,
+        "neg": 224853,
+        "open": 141302,
+        "pos": 68252,
+        "total": 434407,
+        "open_pct": 32.53,
+        "default_rate_resolved_pct": 23.29
+      },
+      {
+        "year": 2017,
+        "neg": 130152,
+        "open": 274258,
+        "pos": 39169,
+        "total": 443579,
+        "open_pct": 61.83,
+        "default_rate_resolved_pct": 23.13
+      },
+      {
+        "year": 2018,
+        "neg": 47444,
+        "open": 438924,
+        "pos": 8874,
+        "total": 495242,
+        "open_pct": 88.63,
+        "default_rate_resolved_pct": 15.76
+      }
+    ]
+  },
+  "temporal_split_recommendation": {
+    "population": "36-month loans, resolved status, matured cohorts",
+    "train": "issue_d 2012-01..2013-12 (optionally 2007-06..2013-12 with missing flags for tier-2 bureau fields)",
+    "validation": "issue_d 2014-01..2014-12",
+    "test": "issue_d 2015-01..2015-12",
+    "counts_36m_resolved": {
+      "2007_2011": 31534,
+      "2012": 43470,
+      "2013": 100422,
+      "2014": 162570,
+      "2015": 283026
+    }
+  },
+  "hardware": {
+    "full_dataset_processable_locally": true,
+    "notes": "Full typed load ~3.1 GB (peak ~2x during parsing); with usecols (~65 safe cols + target/date), float32 and category dtypes the modelling frame for matured 36m loans is ~0.3-0.5 GB."
+  },
+  "unresolved_issues": [
+    "CSV is at data/raw/, not project root as written in the task.",
+    "Only accepted loans are present: no rejected applications -> selection bias (reject inference not possible with this file).",
+    "Official LendingClub data dictionary not in the project; column semantics taken from public copies of LCDataDictionary and verified empirically only for bureau timing.",
+    "Decision needed: application-time model excludes grade/int_rate/verification_status; confirm or build issuance-time variant too.",
+    "Decision needed: keep 60-month loans (only matured up to 2013) or model 36-month loans only.",
+    "Tier-2 bureau fields missing for all 2007-2011 loans; open_acc_6m group exists only from 2016 (unusable with matured cohorts).",
+    "Data-quality outliers: annual_inc 0..1.1e8, dti -1..999, revol_util up to 892."
+  ]
+}

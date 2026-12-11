@@ -1,0 +1,14 @@
+notebook==7.6.6
+ipykernel==7.4.0
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
+xgboost==3.4.1
+catboost==1.2.10
+shap==0.54.1
+streamlit==1.68.0
+joblib==1.6.0
+pytest==9.2.0

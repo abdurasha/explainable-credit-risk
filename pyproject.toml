@@ -1,0 +1,35 @@
+# Package metadata + pytest configuration for the frozen inference pipeline (TASK 10).
+# Nothing here is installed during development: run from the project root with PYTHONPATH=src.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "credit-risk"
+version = "0.1.0"
+description = "Frozen inference pipeline for the LendingClub explainable credit risk project (Scenario A)."
+requires-python = ">=3.12"
+# Same pins as requirements.txt. No new dependencies.
+dependencies = [
+    "pandas==3.1.2",
+    "numpy==2.5.5",
+    "pyarrow==26.0.1",
+    "scikit-learn==1.9.1",
+    "xgboost==3.4.1",
+    "joblib==1.6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "slow: long-running checks on the full Validation 2014 set (deselect with -m 'not slow')",
+]

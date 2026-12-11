@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments and local configuration
+.venv/
+.env
+.env.*
+!.env.example
+
+# Datasets and temporary files
+data/
+tmp/
+temp/
+*.tmp
+*.temp
+*.log
+.ipynb_checkpoints/
+
+# Large model and generated artifacts
+*.pkl
+*.pickle
+*.joblib
+*.model
+*.cbm
+*.onnx
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.parquet
+*.feather
+
+# Test / tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Extra virtual environments (e.g. .venv-1)
+.venv-*/
+venv/
+
+# IDE / agent tooling runtime (machine-specific, not part of the project)
+.github/modernize/.runtime/
+
+# Frozen model artifacts are small (about 2 MB) and required to run the project:
+# keep them even though *.joblib is ignored above.
+!models/*.joblib
